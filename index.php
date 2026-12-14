@@ -1,23 +1,36 @@
 <?php
 require_once 'config/config.php';
+<<<<<<< HEAD
 
 
 if(isset($_SESSION['user_id'])){
+=======
+require_once 'config/functions.php';
+
+if (isset($_SESSION['user_id'])) {
+>>>>>>> a04c85aeab0af932774773c016bd358ba03a3893
     header('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
     exit;
 }
 
+<<<<<<< HEAD
 $error='';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     
         requireCsrfToken();
 
+=======
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+>>>>>>> a04c85aeab0af932774773c016bd358ba03a3893
     $login = trim($_POST['login'] ?? '');
     $password = $_POST['password'] ?? '';
 
     $error = 'Invalid login credentials';
 
+<<<<<<< HEAD
     if ($login === '' || $password === ''){
 
         //Log incomplete login attempt
@@ -39,10 +52,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             //Log successful login attempt
             logActivity(
                 $pdo,$_SESSION['user_id'],
+=======
+    if ($login === '' || $password === '') {
+
+        // Log incomplete login attempt
+        logActivity(
+            $pdo,
+            null,
+            $login,
+            'login',
+            'failed'
+        );
+
+    } else {
+
+        if (loginUser($pdo, $login, $password)) {
+
+            // Log complete login attempt
+            logActivity(
+                $pdo,
+                $_SESSION['user_id'],
+>>>>>>> a04c85aeab0af932774773c016bd358ba03a3893
                 $_SESSION['user_email'],
                 'login',
                 'success'
             );
+<<<<<<< HEAD
             echo('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
             header('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
             exit;
@@ -60,6 +95,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     }
 }
 
+=======
+
+            header('Location: ' . BASE_URL . '/app/' . $_SESSION['user_role'] . '/index.php');
+            exit;
+        }
+    }
+}
+>>>>>>> a04c85aeab0af932774773c016bd358ba03a3893
 ?>
 
 <!DOCTYPE html>
@@ -69,6 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
 </head>
+<<<<<<< HEAD
 <body>
 
 <form method="POST">
@@ -108,3 +152,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     <?php endif; ?>
 </body>
 </html>
+=======
+
+<body>
+
+<form method="POST">
+
+    <label>Username or Email</label>
+    <input type="text"
+           name="login"
+           required>
+
+    <br>
+    <br>
+
+    <label>Password</label>
+    <input type="password"
+           name="password"
+           required>
+
+    <br>
+
+    <button type="submit">Sign In</button>
+
+</form>
+
+</body>
+</html>
+>>>>>>> a04c85aeab0af932774773c016bd358ba03a3893
